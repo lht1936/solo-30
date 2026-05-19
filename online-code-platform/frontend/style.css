@@ -1,0 +1,213 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: #1e1e2e;
+    color: #cdd6f4;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #313244;
+    background: #1e1e2e;
+}
+
+header h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #89b4fa;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+select {
+    padding: 8px 16px;
+    background: #313244;
+    color: #cdd6f4;
+    border: 1px solid #45475a;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+}
+
+select:hover {
+    border-color: #89b4fa;
+}
+
+.run-btn {
+    padding: 8px 24px;
+    background: #a6e3a1;
+    color: #1e1e2e;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.run-btn:hover {
+    background: #94e2d5;
+    transform: translateY(-1px);
+}
+
+.run-btn:disabled {
+    background: #6c7086;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.status {
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    background: #313244;
+}
+
+.status.connected {
+    color: #a6e3a1;
+}
+
+.status.disconnected {
+    color: #f38ba8;
+}
+
+.status.executing {
+    color: #f9e2af;
+}
+
+.main-content {
+    display: flex;
+    flex: 1;
+    gap: 20px;
+    padding: 20px 0;
+    min-height: 0;
+}
+
+.editor-section,
+.output-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.section-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #bac2de;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.clear-btn {
+    padding: 4px 12px;
+    background: #45475a;
+    color: #cdd6f4;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.clear-btn:hover {
+    background: #585b70;
+}
+
+.CodeMirror {
+    flex: 1;
+    border-radius: 8px;
+    font-size: 14px;
+    height: 100% !important;
+}
+
+.output-terminal {
+    flex: 1;
+    background: #181825;
+    border-radius: 8px;
+    padding: 15px;
+    font-family: 'Fira Code', 'Consolas', monospace;
+    font-size: 13px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    border: 1px solid #313244;
+}
+
+.output-terminal .stdout {
+    color: #cdd6f4;
+}
+
+.output-terminal .stderr {
+    color: #f38ba8;
+}
+
+.output-terminal .info {
+    color: #89b4fa;
+}
+
+.output-terminal .success {
+    color: #a6e3a1;
+}
+
+.output-terminal div {
+    margin-bottom: 4px;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-top: 1px solid #313244;
+    font-size: 13px;
+    color: #6c7086;
+}
+
+#sandbox-id {
+    font-family: monospace;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1e1e2e;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #45475a;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #585b70;
+}

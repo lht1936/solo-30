@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线编程平台</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>在线编程平台</h1>
+            <div class="header-right">
+                <select id="language-select">
+                    <option value="python">Python</option>
+                    <option value="javascript">JavaScript</option>
+                    <option value="java">Java</option>
+                </select>
+                <button id="run-btn" class="run-btn">运行代码</button>
+                <span id="status" class="status">连接中...</span>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="editor-section">
+                <div class="section-title">代码编辑器</div>
+                <textarea id="code-editor"></textarea>
+            </div>
+
+            <div class="output-section">
+                <div class="section-title">
+                    输出终端
+                    <button id="clear-btn" class="clear-btn">清空</button>
+                </div>
+                <div id="output" class="output-terminal"></div>
+            </div>
+        </div>
+
+        <footer>
+            <span id="sandbox-id">沙盒 ID: -</span>
+            <span>支持: Python, JavaScript, Java</span>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/clike/clike.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
