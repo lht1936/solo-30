@@ -65,15 +65,16 @@ func (e *CodeExecutor) ExecuteCode(language, code string) (*ExecutionResult, err
 }
 
 func getDockerConfig(language, code string) (image string, args []string, err error) {
+	mirror := "registry.cn-hangzhou.aliyuncs.com/"
 	switch language {
 	case "python":
-		return "python:3.11-slim", []string{"python", "-c", code}, nil
+		return mirror + "library/python:3.11-slim", []string{"python", "-c", code}, nil
 	case "javascript":
-		return "node:18-alpine", []string{"node", "-e", code}, nil
+		return mirror + "library/node:18-alpine", []string{"node", "-e", code}, nil
 	case "java":
 		javaCode := escapeJavaCode(code)
 		script := fmt.Sprintf("echo '%s' > Main.java && javac Main.java && java Main", javaCode)
-		return "openjdk:17-jdk-slim", []string{"bash", "-c", script}, nil
+		return mirror + "library/openjdk:17-jdk-slim", []string{"bash", "-c", script}, nil
 	default:
 		return "", nil, fmt.Errorf("unsupported language: %s", language)
 	}
